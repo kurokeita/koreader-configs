@@ -15,8 +15,8 @@ KOReader itself rather than a plugin.
 | Priority | File | Targets | Summary |
 | --- | --- | --- | --- |
 | 2 | [`2--disable-all-PT-widgets.lua`](../docs/patches/2--disable-all-PT-widgets.md) | projecttitle (v3.8.3) | Disable specific Project: Title UI elements: progress/status icons & widgets, cover borders, and series indicators. |
-| 2 | [`2-bookend-line-font-inherit.lua`](../docs/patches/2-bookend-line-font-inherit.md) | bookends (v5.25.0) | Add an "Inherit" option to the per-line font picker. |
-| 2 | [`2-bookend-unifont.lua`](../docs/patches/2-bookend-unifont.md) | bookends (v5.25.0) | Render Bookends overlays in the open book's embedded font. |
+| 2 | [`2-bookend-line-font-inherit.lua`](../docs/patches/2-bookend-line-font-inherit.md) | bookends (v5.31.0) | Add an "Inherit" option to the per-line font picker. |
+| 2 | [`2-bookend-unifont.lua`](../docs/patches/2-bookend-unifont.md) | bookends (v5.31.0) | Render Bookends overlays in the open book's embedded font. |
 | 2 | [`2-coverimage-eink-optimize.lua`](../docs/patches/2-coverimage-eink-optimize.md) | coverimage | Cover image optimization for color e-ink screens (gamma lift, saturation boost, S-curve contrast). |
 | 2 | [`2-coverimage-lighten.lua`](../docs/patches/2-coverimage-lighten.md) | coverimage | Add a "Lighten for color e-ink" slider to the Cover Image menu. |
 | 2 | [`2-menu-size.lua`](../docs/patches/2-menu-size.md) | core | Scale menu item counts to the screen's real DPI. |

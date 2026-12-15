@@ -15,9 +15,9 @@ check).
 
 ## Version compatibility
 
-| KOReader | Codename | Project: Title | Bookends |
-| --- | --- | --- | --- |
-| 2026.07.1 | Sailing Walrus | `2026.07-v3.8.3` | `v5.25.0` |
+| KOReader | Codename | Project: Title | Bookends | Readest |
+| --- | --- | --- | --- | --- |
+| 2026.07.1 | Sailing Walrus | `2026.07-v3.8.3` | `v5.31.0` | `v0.12.26` |
 
 To move to a new KOReader version: bump `plugins/manifest.yml`, re-audit
 each patch's pinned version, then tag a release so CI builds the new bundle.
@@ -75,3 +75,14 @@ KOReader. With a book open, the menu lives at
    "Inherit (use default font)" row added by
    [`2-bookend-line-font-inherit.lua`](patches/2-bookend-line-font-inherit.md);
    prefer it over picking a concrete font so lines follow the default.
+
+## Readest
+
+Syncs reading progress and annotations between KOReader and the Readest
+apps. Upstream: <https://github.com/readest/readest> (the plugin ships as the
+`Readest-*.koplugin.zip` asset of each release). No patch in this repo
+targets it.
+
+Install: drop `readest.koplugin/` into `koreader/plugins/`, restart
+KOReader. The plugin can update itself from inside KOReader; doing so moves
+it off the tag pinned here.

@@ -58,10 +58,12 @@ while [ "$i" -lt "$PLUGIN_COUNT" ]; do
   repo="$(echo "$TARGET_JSON" | jq -r ".plugins[$i].repo")"
   tag="$(echo "$TARGET_JSON" | jq -r ".plugins[$i].tag")"
   install_dir="$(echo "$TARGET_JSON" | jq -r ".plugins[$i].install_dir")"
+  # Releases that ship several zips name the plugin's one with `asset`.
+  asset="$(echo "$TARGET_JSON" | jq -r ".plugins[$i].asset // \"*.zip\"")"
 
-  echo "==> fetching $repo @ $tag" >&2
+  echo "==> fetching $repo @ $tag ($asset)" >&2
   tmp="$(mktemp -d "$SCRATCH/XXXXXX")"
-  gh release download "$tag" --repo "$repo" --pattern '*.zip' --dir "$tmp"
+  gh release download "$tag" --repo "$repo" --pattern "$asset" --dir "$tmp"
 
   zips=( "$tmp"/*.zip )
   if [ ${#zips[@]} -ne 1 ]; then

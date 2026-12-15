@@ -17,7 +17,7 @@ together for easy installation on any KOReader device.
 | Page | Covers |
 | --- | --- |
 | [docs/installation.md](docs/installation.md) | Step-by-step install: release bundle and manual, per-platform paths, upgrade/rollback. |
-| [docs/plugins.md](docs/plugins.md) | Project: Title and Bookends: pinned versions, install, recommended in-app settings. |
+| [docs/plugins.md](docs/plugins.md) | Project: Title, Bookends and Readest: pinned versions, install, recommended in-app settings. |
 | [docs/settings.md](docs/settings.md) | Bookends presets in `settings/`: what they set and how to apply them. |
 | [patches/README.md](patches/README.md) | Generated per-patch index, linking to detail pages in `docs/patches/`. |
 

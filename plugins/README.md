@@ -11,6 +11,7 @@ For install steps and recommended in-app settings, see
 | --- | --- | --- |
 | Project: Title | <https://github.com/joshuacant/ProjectTitle/releases> | `projecttitle.koplugin/` |
 | Bookends | <https://github.com/AndyHazz/bookends.koplugin/releases> | `bookends.koplugin/` |
+| Readest | <https://github.com/readest/readest/releases> | `readest.koplugin/` |
 
 Installing manually instead of from a release bundle? Use exactly the
 tags pinned in `manifest.yml`; the patches in this repo are written
