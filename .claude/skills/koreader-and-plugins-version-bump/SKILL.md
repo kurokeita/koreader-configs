@@ -95,6 +95,10 @@ the doc tables) either reads it or copies from it by hand.
      newest tag overall. If nothing matches, say so instead of
      guessing.
    - **Bookends** tags are plain semver (`v5.22.0`). Newest wins.
+   - **Readest** (`readest/readest`) tags are plain semver (`v0.12.26`)
+     for the whole app; newest wins. Check that the release still has
+     exactly one asset matching the manifest's `asset` glob
+     (`*.koplugin.zip`).
 
 4. Print pinned vs candidate:
 
@@ -116,7 +120,7 @@ the doc tables) either reads it or copies from it by hand.
 Only after the user names the tags:
 
 1. Edit the `tag` field in `plugins/manifest.yml`. Change nothing else
-   there; `repo` and `install_dir` are stable, and the `koreader` /
+   there; `repo`, `install_dir` and `asset` are stable, and the `koreader` /
    `codename` fields belong to a KOReader target bump, which is a
    separate task.
 2. Sync the two hand-maintained copies of the same information:

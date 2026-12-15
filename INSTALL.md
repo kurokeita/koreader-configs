@@ -1,7 +1,7 @@
 # Install
 
 This bundle contains everything in `koreader-configs` (custom icons,
-userpatches), the pinned upstream plugins (`ProjectTitle`, `bookends`)
+userpatches), the pinned upstream plugins (`ProjectTitle`, `bookends`, `readest`)
 built for a specific KOReader version, and a `VERSIONS.txt` file
 recording the exact plugin and KOReader versions it targets.
 
