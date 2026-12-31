@@ -7,6 +7,6 @@ targets:
         install_dir: zenos.koplugin
         asset: "zenos.koplugin.zip"
       - repo: readest/readest
-        tag: "v0.12.26"
+        tag: "v0.12.36"
         install_dir: readest.koplugin
         asset: "*.koplugin.zip"

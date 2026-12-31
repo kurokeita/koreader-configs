@@ -92,7 +92,7 @@ the doc tables) either reads it or copies from it by hand.
      newest stable tag unless the user asks for a pre-release. Check
      that the release still has the manifest's `asset`
      (`zenos.koplugin.zip`).
-   - **Readest** (`readest/readest`) tags are plain semver (`v0.12.26`)
+   - **Readest** (`readest/readest`) tags are plain semver (`v0.12.36`)
      for the whole app; newest wins. Check that the release still has
      exactly one asset matching the manifest's `asset` glob
      (`*.koplugin.zip`).

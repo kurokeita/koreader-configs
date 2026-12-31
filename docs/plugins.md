@@ -15,7 +15,7 @@ release. If you upgrade a plugin, check the result on the device (the
 
 | KOReader | Codename | ZenOS | Readest |
 | --- | --- | --- | --- |
-| 2026.07.1 | Sailing Walrus | `v4.4.2` | `v0.12.26` |
+| 2026.07.1 | Sailing Walrus | `v4.4.2` | `v0.12.36` |
 
 To move to a new KOReader version: bump `plugins/manifest.yml`, re-audit
 each patch's pinned version, then tag a release so CI builds the new bundle.
