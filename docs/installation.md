@@ -52,7 +52,7 @@ A release bundle unzips to a single directory named
    | Plugin | Upstream releases | Pinned tag (KOReader 2026.07.1 "Sailing Walrus") |
    | --- | --- | --- |
    | ZenOS | <https://github.com/xZenLabs/zen-os/releases> (the `zenos.koplugin.zip` asset) | `v4.4.2` |
-   | Readest | <https://github.com/readest/readest/releases> (the `Readest-*.koplugin.zip` asset) | `v0.12.26` |
+   | Readest | <https://github.com/readest/readest/releases> (the `Readest-*.koplugin.zip` asset) | `v0.12.36` |
 
    Unzip each release and drop the `*.koplugin/` folder whole into
    `koreader/plugins/`. The pins matter: the ZenOS settings in this repo
