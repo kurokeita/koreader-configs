@@ -5,7 +5,7 @@ description: >-
   `safe_version`, and audit the bundled plugin tags in
   `plugins/manifest.yml` against upstream releases. Use when KOReader
   or a bundled plugin publishes a new release, when the user mentions
-  "bump KOReader version", "bump Bookends", "bump Project: Title",
+  "bump KOReader version", "bump ZenOS", "bump Readest",
   "update the bundled plugins", "audit patches", or asks which patches
   or plugin pins still target an old version.
 disable-model-invocation: true
@@ -87,14 +87,11 @@ the doc tables) either reads it or copies from it by hand.
 
 3. Pick the candidate tag per plugin, respecting each project's tag
    convention:
-   - **Project: Title** tags are KOReader-version prefixed
-     (`2026.07-v3.8.3`). Match on the `YYYY.MM` part only; upstream is
-     loose about the patch segment and has shipped both `2026.07-` and
-     `2026.07.01-` prefixes for the same KOReader 2026.07.1 target.
-     Pick the newest tag in the matching `YYYY.MM` family, not the
-     newest tag overall. If nothing matches, say so instead of
-     guessing.
-   - **Bookends** tags are plain semver (`v5.22.0`). Newest wins.
+   - **ZenOS** (`xZenLabs/zen-os`) tags are plain semver (`v4.4.2`).
+     Upstream also publishes pre-releases (`v4.5.0-alpha12`); pick the
+     newest stable tag unless the user asks for a pre-release. Check
+     that the release still has the manifest's `asset`
+     (`zenos.koplugin.zip`).
    - **Readest** (`readest/readest`) tags are plain semver (`v0.12.26`)
      for the whole app; newest wins. Check that the release still has
      exactly one asset matching the manifest's `asset` glob
@@ -103,9 +100,9 @@ the doc tables) either reads it or copies from it by hand.
 4. Print pinned vs candidate:
 
    ```text
-   AndyHazz/bookends.koplugin
-     pinned:    v5.22.0
-     candidate: v5.23.0   (published 2026-09-01)
+   xZenLabs/zen-os
+     pinned:    v4.4.2
+     candidate: v4.5.0   (published 2027-01-15)
      status:    BEHIND
    ```
 
@@ -134,6 +131,12 @@ Only after the user names the tags:
    bash .github/scripts/tests/parse-manifest.test.sh
    ```
 
+   If the bumped plugin has a `plugins/<install_dir>.patch`, run
+   `scripts/build-release.sh`: it stops when the patch no longer fits the
+   new tag. Report that and let the user decide; for ZenOS, first check
+   whether the release fixes zen-os#1043, which makes the
+   `cover_preload.lua` part of the patch obsolete.
+
 4. Refresh the local reference trees so patch review runs against the
    new source:
 
@@ -143,7 +146,9 @@ Only after the user names the tags:
 
 5. Re-run Part 1 against the refreshed trees, and report which patches
    wrap functions in the bumped plugin. Those are the ones that need
-   hands-on re-validation before the bump ships.
+   hands-on re-validation before the bump ships. For a ZenOS bump, also
+   say that `settings/ZenOS/` was exported from the old release and
+   should be re-exported from the device.
 
 ## Notes
 

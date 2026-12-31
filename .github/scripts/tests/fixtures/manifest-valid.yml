@@ -2,9 +2,9 @@ targets:
   - koreader: "2026.03"
     codename: Snowflake
     plugins:
-      - repo: joshuacant/ProjectTitle
+      - repo: xZenLabs/zen-os
         tag: v1.4.2
-        install_dir: projecttitle.koplugin
-      - repo: AndyHazz/bookends.koplugin
+        install_dir: zenos.koplugin
+      - repo: readest/readest
         tag: v0.9.1
-        install_dir: bookends.koplugin
+        install_dir: readest.koplugin

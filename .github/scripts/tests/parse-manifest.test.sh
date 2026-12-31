@@ -24,8 +24,8 @@ test_valid_outputs_json() {
   out="$(bash "$SCRIPT" "$FIXTURES/manifest-valid.yml")"
   echo "$out" | grep -q '"koreader":"2026.03"' \
     && echo "$out" | grep -q '"codename":"Snowflake"' \
-    && echo "$out" | grep -q '"repo":"joshuacant/ProjectTitle"' \
-    && echo "$out" | grep -q '"repo":"AndyHazz/bookends.koplugin"'
+    && echo "$out" | grep -q '"repo":"xZenLabs/zen-os"' \
+    && echo "$out" | grep -q '"repo":"readest/readest"'
 }
 
 test_valid_exit_zero() {

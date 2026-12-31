@@ -1,71 +1,113 @@
-# Settings presets
+# Settings
 
-`settings/bookends_presets/` holds exported Bookends presets
-(schema version 5): complete overlay layouts that can be loaded from
-Bookends' preset library. Two are shipped, `manga.lua` and `novel.lua`.
+The repo's `settings/` folder mirrors the device's `koreader/settings/`
+folder and carries two things: a ZenOS configuration, copied as whole files,
+and a set of portable KOReader settings, merged into each device's own
+settings by a patch.
 
-Since v0.4.0 the release bundle ships them in its `settings/` folder.
+## KOReader settings
 
-## Applying a preset
+`settings/koreader-configs.lua` holds the KOReader preferences that make
+sense on every device. Copy it to `koreader/settings/` together with
+[`2-apply-settings.lua`](patches/2-apply-settings.md); on the next start the
+patch merges it into the device's settings and asks for a restart. Unlike
+the ZenOS files, it can be copied while KOReader is running.
 
-1. Copy the preset files into `koreader/settings/bookends_presets/` on the
-   device (create the directory if needed). The bundle's and the repo's
-   `settings/` folders mirror the device layout, so you can copy
-   `settings/*` to `koreader/` wholesale.
-2. Open a book, then
-   `Top menu > typeset/document tab (style icon) > Bookends > Preset > Preset library…`
-3. Pick `manga` or `novel` and apply it.
+| Carried | Examples |
+| --- | --- |
+| Fonts and text rendering | `cre_font`, `ui_font_name`, font weight, gamma, hinting, kerning, word spacing |
+| Sorting | `collate`, `collate_mixed` |
+| Page turns, taps and navigation | tap zones, back-button behavior, swipe to go back, end-of-book action |
+| Highlights and footnotes | color, drawing style, popup footnotes |
+| Status bars | the `footer` table and the alternative top status bar items |
+| Keyboard | layout, key style |
+| Sleep screen | `screensaver_*` |
+| PDF view | contrast, zoom mode, trim |
+| Gestures | only two, while reading: two-finger swipe up pushes progress and annotations to Readest, two-finger swipe down pulls them |
 
-Applying a preset replaces the current Bookends position/line configuration
-(your other presets stay untouched).
+Left to each device on purpose:
 
-## Shared defaults
+- **Paths:** home folder, screenshot folder, cover image paths.
+- **Sizes tuned per screen:** font size, page margins, line spacing, render
+  DPI, items per page.
+- **Device behavior:** Wi-Fi actions, color rendering, rotation, refresh
+  rates, disabled plugins, dictionaries, language.
+- **Sign-ins and history:** Readest, statistics, last opened files.
 
-Both presets use the same base configuration:
+To change a setting everywhere, edit `settings/koreader-configs.lua`, raise
+its `revision`, and copy it to each device.
 
-| Key | Value | What it controls |
-| --- | --- | --- |
-| `font_scale` | 100 | Global font scale (percent) |
-| `font_size` | 11 | Default overlay font size |
-| `margin_top` | 10 | Distance from the top screen edge |
-| `margin_bottom` | 5 | Distance from the bottom screen edge |
-| `margin_left` / `margin_right` | 28 | Horizontal distance from screen edges |
-| `overlap_gap` | 50 | Gap maintained when lines would overlap |
-| `truncation_priority` | center | Which part of a long line is truncated |
+### Fonts the settings expect
 
-All progress-bar slots are present but disabled in both presets, no line
-pins a font face (lines follow the Bookends default font, or the book's own
-font with [`2-bookend-unifont.lua`](patches/2-bookend-unifont.md) enabled).
+The settings select fonts by name. None of them ships in this public repo,
+because their licenses do not allow redistribution; put the font files in
+`koreader/fonts/` on each device yourself.
 
-## manga
+| Setting | Font |
+| --- | --- |
+| `cre_font` (book text) | Bookerly |
+| ZenOS library and reader top bar | Bokerlam (`koreader/fonts/Bokerlam.ttf`) |
 
-Keeps the top edge of the screen completely clean (all three top positions
-are disabled), so full-bleed art is never overlaid. The bottom row carries
-everything:
+Without the file, KOReader falls back to its default font.
 
-| Position | Line | Shows |
-| --- | --- | --- |
-| Bottom-left | `%batt_icon%batt \| %wifi \| %time_24h` | Battery, wifi state, 24h clock |
-| Bottom-center | `— Page %page_num of %page_count —` | Page counter |
-| Bottom-right | `%title \| %chap_title` | Book title and chapter |
+## ZenOS settings
 
-## novel
+`settings/ZenOS/` holds a ZenOS configuration exported from a PocketBook Q
+running ZenOS `v4.4.2`. The release bundle ships it in its `settings/`
+folder.
 
-Uses the top corners for book context and adds session stats at the bottom.
+| File | Holds |
+| --- | --- |
+| `config.lua` | Main ZenOS configuration: enabled features, library, navigation bar, quick settings, reader status bars |
+| `home.lua` | Home screen layout and reading goals |
+| `reader.lua` | Reader footer (bottom status bar) preset |
+| `screensaver.lua` | Sleep screen preset |
+| `quotes.lua` | Custom quotes for the Quotes widget; ships empty |
 
-| Position | Line | Shows |
-| --- | --- | --- |
-| Top-left | `%author - %title` | Author and book title |
-| Top-right | `%chap_title` | Current chapter |
-| Bottom-left | `%batt_icon%batt \| %wifi \| %time_24h` | Battery, wifi state, 24h clock |
-| Bottom-center | `— Page %page_num of %page_count —` | Page counter |
-| Bottom-right | `⌛ %session_time » %session_pages page session` | Reading-session duration and pages |
+### Applying the ZenOS settings
 
-The top-center position is disabled in both presets (it holds a leftover
-clock/date line kept for reference).
+> [!WARNING]
+> This replaces your whole ZenOS configuration. Back up
+> `koreader/settings/ZenOS/` on the device first if you want to keep it.
 
-## Choosing between them
+1. Install ZenOS and start KOReader once, so the plugin finishes its own
+   setup. See [plugins.md](plugins.md).
+2. Quit KOReader. It writes its settings on exit, so files copied while it
+   is running get overwritten.
+3. Copy the five files into `koreader/settings/ZenOS/` on the device.
+4. Start KOReader.
 
-Use **manga** when the top of the page must stay clean for full-bleed pages
-and panel art; use **novel** when you want author/title/chapter context at
-a glance while reading prose.
+`config.lua` also carries ZenOS's own bookkeeping (the `_meta` table: which
+migrations ran, that the quick start is done, the last update check). On a
+different ZenOS release the plugin may redo or skip migrations because of
+it.
+
+### What the ZenOS configuration sets
+
+| Area | Value |
+| --- | --- |
+| Navigation bar | Tabs Books, Authors, Series, Home, Search; opens on Home |
+| Library | Mosaic covers at a uniform 2:3 ratio with rounded corners, finished books dimmed, series grouped automatically, page count and series badges shown |
+| Home screen | Featured book, today's stats (pages, time, streak), a strip of four recent books, daily quote |
+| Reading goals | 30 pages a day |
+| Control buttons, Linux devices | Wi-Fi, night mode, Readest, exit, sleep |
+| Control buttons, Android devices | Night mode, Readest, exit |
+| Reader top bar | Title and author on the left, clock in the center, pin and chapter on the right, bold, with a progress border |
+| Reader footer | Page progress, time left in chapter, percentage |
+| Sleep screen | Cover of the current book on a black background |
+| Schedules | Night mode, warmth and brightness schedules off |
+
+The configuration sets the library font and the reader top bar font to
+Bokerlam; see [Fonts the settings expect](#fonts-the-settings-expect). The
+library font size is 18 on every device; larger titles shrink the covers. The
+fonts ZenOS itself uses (Hyperreadable, Libron, Readerly) come inside the
+plugin.
+
+`config.lua` picks the control buttons for the device when ZenOS first reads
+it. ZenOS then saves the file as plain data, so later changes you make in its
+menus stay.
+
+## Readest
+
+Readest has no settings file in this repo; see
+[plugins.md](plugins.md#readest) for the one switch worth turning on.

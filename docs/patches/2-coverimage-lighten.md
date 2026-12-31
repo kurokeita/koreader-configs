@@ -36,11 +36,3 @@ Persisted in `G_reader_settings` key `cover_image_lighten`.
 Set the slider to 0 to keep the patch but bypass processing, or remove/rename
 `koreader/patches/2-coverimage-lighten.lua` on the device (add a `.disabled`
 suffix to keep it around), then restart KOReader.
-
-## Interactions
-
-`2-coverimage-eink-optimize.lua` post-processes the same saved file. Both can
-be active at once; this patch loads after it, so the effective order is
-optimize first, then lighten on top of the result. Note the optimize patch
-also boosts saturation and contrast, which counteracts heavy lightening; tune
-the two sliders together.
