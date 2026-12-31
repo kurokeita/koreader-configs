@@ -1,8 +1,8 @@
 # Installation
 
-This repo ships KOReader userpatches, icon overrides, and a pinned set of
-upstream plugins. There are two ways to install: the pre-built release
-bundle (recommended) or a manual install from the repo plus upstream
+This repo ships KOReader userpatches, KOReader and ZenOS settings, and a
+pinned set of upstream plugins. There are two ways to install: the pre-built
+release bundle (recommended) or a manual install from the repo plus upstream
 releases.
 
 A release bundle unzips to a single directory named
@@ -11,9 +11,8 @@ A release bundle unzips to a single directory named
 | Entry | Contents |
 | --- | --- |
 | `patches/` | All userpatches from this repo |
-| `icons/` | SVG overrides for KOReader's `mdlight` icon set |
 | `plugins/` | The pinned upstream plugins, one `*.koplugin/` folder each |
-| `settings/` | Bookends presets (see [settings.md](settings.md)) |
+| `settings/` | ZenOS configuration and portable KOReader settings (see [settings.md](settings.md)) |
 | `VERSIONS.txt` | Exact plugin tags and the KOReader version targeted |
 | `INSTALL.txt` | Offline copy of the basic install steps |
 
@@ -34,38 +33,35 @@ A release bundle unzips to a single directory named
    | --- | --- |
    | `patches/*` | `koreader/patches/` |
    | `plugins/*.koplugin/` (each folder, whole) | `koreader/plugins/` |
-   | `icons/*` | `koreader/resources/icons/mdlight/` |
-   | `settings/*` | `koreader/settings/` (optional Bookends presets) |
+   | `settings/*` | `koreader/settings/` (optional; replaces your ZenOS configuration and overwrites fonts, two gestures and other preferences, see [settings.md](settings.md) first) |
 
-   The icons are overrides for the `mdlight` set specifically; if you use a
-   different icon set, skip them (some patches then fall back or warn, see
-   the per-patch pages).
+   The three `2-q-*` patches are written for the PocketBook Q. The button
+   and Wi-Fi patches do nothing on any other device. See the
+   [patches index](../patches/README.md).
 
 4. Restart KOReader.
 
 ## Option B: manual install
 
 1. Clone or download this repo.
-2. Copy `patches/`, `icons/`, and `settings/` to the device exactly as in
+2. Copy `patches/` and `settings/` to the device exactly as in
    the table above.
 3. Install each plugin from its upstream Releases page, at **exactly the
    tag pinned in [`plugins/manifest.yml`](../plugins/manifest.yml)**:
 
    | Plugin | Upstream releases | Pinned tag (KOReader 2026.07.1 "Sailing Walrus") |
    | --- | --- | --- |
-   | Project: Title | <https://github.com/joshuacant/ProjectTitle/releases> | `2026.07-v3.8.3` |
-   | Bookends | <https://github.com/AndyHazz/bookends.koplugin/releases> | `v5.31.0` |
+   | ZenOS | <https://github.com/xZenLabs/zen-os/releases> (the `zenos.koplugin.zip` asset) | `v4.4.2` |
    | Readest | <https://github.com/readest/readest/releases> (the `Readest-*.koplugin.zip` asset) | `v0.12.26` |
 
    Unzip each release and drop the `*.koplugin/` folder whole into
-   `koreader/plugins/`. The pins matter: several patches wrap specific
-   functions in these releases and may break on other versions; see
-   [plugins.md](plugins.md).
+   `koreader/plugins/`. The pins matter: the ZenOS settings in this repo
+   were exported from that release; see [plugins.md](plugins.md).
 
-   Note the notation difference when matching releases up: KOReader tags
-   this release `v2026.07.1`, while Project: Title's release notes write
-   the same KOReader version as `2026.07.01`. This repo uses KOReader's
-   form throughout.
+   Upstream's ZenOS lacks the bundle's
+   [local changes](plugins.md#local-changes). To add them, apply
+   `plugins/zenos.koplugin.patch` inside the unzipped folder before copying
+   it: `patch -p1 < path/to/zenos.koplugin.patch`.
 
 4. Restart KOReader.
 
@@ -91,9 +87,8 @@ bundle built for it (check `VERSIONS.txt`).
   `VERSIONS.txt` from `koreader/plugins/`.
 - **Patches:** delete the copied files from `koreader/patches/`, or disable
   individual patches by renaming them to `<name>.lua.disabled`.
-- **Icons:** delete the copied SVGs from
-  `koreader/resources/icons/mdlight/`; KOReader falls back to its bundled
-  icons.
+- **Settings:** restore your backup of `koreader/settings/ZenOS/`, or delete
+  the folder to make ZenOS start from its defaults.
 
 Restart KOReader after any of these.
 
@@ -101,6 +96,7 @@ Restart KOReader after any of these.
 
 - [plugins.md](plugins.md): what the plugins are, why versions are pinned,
   and recommended in-app settings.
-- [settings.md](settings.md): the Bookends presets shipped in `settings/`.
+- [settings.md](settings.md): the ZenOS configuration and the portable
+  KOReader settings shipped in `settings/`.
 - [patches index](../patches/README.md): what each patch does, with links to
   per-patch detail pages.

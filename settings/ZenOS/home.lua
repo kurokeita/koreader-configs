@@ -1,0 +1,201 @@
+-- ./settings/ZenOS/home.lua
+return {
+    ["presets"] = {},
+    ["settings"] = {
+        ["active_preset"] = "Zen Default",
+        ["edit_mode"] = true,
+        ["goals"] = {
+            ["daily_pages_target"] = 30,
+            ["daily_target"] = 30,
+            ["daily_time_target_min"] = 30,
+            ["exclude_cbz_cbr"] = false,
+            ["metric"] = "pages",
+            ["metrics"] = {
+                ["daily"] = "pages",
+                ["monthly"] = "pages",
+                ["weekly"] = "pages",
+                ["yearly"] = "pages",
+            },
+            ["monthly_books_target"] = 1,
+            ["monthly_pages_target"] = 900,
+            ["monthly_time_target_min"] = 900,
+            ["period"] = "daily",
+            ["periods"] = {
+                [1] = "daily",
+            },
+            ["weekly_pages_target"] = 210,
+            ["weekly_target"] = 210,
+            ["weekly_time_target_min"] = 210,
+            ["yearly_books_target"] = 12,
+            ["yearly_pages_target"] = 1000,
+            ["yearly_time_target_min"] = 1000,
+        },
+        ["middle_stats_triplet"] = {
+            [1] = "today_pages",
+            [2] = "today_duration",
+            [3] = "streak",
+        },
+        ["modules"] = {
+            ["datetime"] = {
+                ["automatic_font_size"] = true,
+                ["max_font_size"] = 36,
+                ["text_styles"] = {
+                    ["date"] = {
+                        ["font_face"] = "default",
+                        ["font_size"] = 12,
+                    },
+                    ["time"] = {
+                        ["font_face"] = "default",
+                        ["font_size"] = 36,
+                    },
+                },
+            },
+            ["featured"] = {
+                ["default_source"] = {
+                    ["kind"] = "recent",
+                },
+                ["format_description_html"] = false,
+                ["interactive"] = true,
+                ["justify_description_text"] = false,
+                ["progress_meta"] = {
+                    ["left"] = "percent",
+                    ["right"] = "total_pages",
+                },
+                ["show_author"] = true,
+                ["show_description"] = true,
+                ["show_progress"] = true,
+                ["show_series"] = true,
+                ["show_status_bar"] = true,
+                ["status_bar_bold_text"] = true,
+                ["status_bar_show_bottom_border"] = true,
+                ["text_styles"] = {
+                    ["author"] = {
+                        ["bold"] = false,
+                        ["font_face"] = "default",
+                        ["font_size"] = 9,
+                    },
+                    ["description"] = {
+                        ["bold"] = false,
+                        ["font_face"] = "default",
+                        ["font_size"] = 16,
+                    },
+                    ["progress"] = {
+                        ["bold"] = false,
+                        ["font_face"] = "default",
+                        ["font_size"] = 7,
+                    },
+                    ["series"] = {
+                        ["bold"] = false,
+                        ["font_face"] = "default",
+                        ["font_size"] = 7,
+                    },
+                    ["title"] = {
+                        ["bold"] = true,
+                        ["font_face"] = "default",
+                        ["font_size"] = 11,
+                    },
+                },
+                ["wrap_description_text"] = false,
+            },
+            ["quotes"] = {},
+            ["reading_goals"] = {},
+            ["stats_triplet"] = {
+                ["automatic_font_size"] = true,
+                ["font_size"] = 16,
+                ["font_size_override"] = true,
+                ["max_font_size"] = 18,
+                ["stat_style"] = "divider",
+            },
+            ["strip"] = {
+                ["center_books"] = false,
+                ["controls"] = {
+                    ["custom_buttons"] = {},
+                    ["enabled"] = true,
+                    ["labels"] = {},
+                    ["next_custom_id"] = 0,
+                    ["order"] = {
+                        [1] = "page_left",
+                        [2] = "recent",
+                        [3] = "search",
+                        [4] = "series",
+                        [5] = "page_right",
+                    },
+                    ["show_buttons"] = {
+                        ["page_left"] = true,
+                        ["page_right"] = true,
+                        ["recent"] = true,
+                        ["search"] = true,
+                        ["series"] = true,
+                    },
+                    ["text_style"] = {
+                        ["bold"] = false,
+                        ["font_face"] = "default",
+                        ["font_size"] = 10,
+                    },
+                },
+                ["count"] = 4,
+                ["default_source"] = {
+                    ["kind"] = "recent",
+                },
+                ["interactive"] = true,
+                ["order"] = "default",
+                ["show_badges"] = false,
+                ["show_page_indicator"] = true,
+                ["show_strip_titles"] = false,
+                ["sources"] = {
+                    ["custom"] = {
+                        ["paths"] = {},
+                    },
+                    ["recent"] = {
+                        ["filter_finished"] = false,
+                        ["filter_tbr"] = false,
+                        ["filter_unread"] = false,
+                    },
+                    ["tag"] = {},
+                },
+                ["strip_schema_version"] = 3,
+                ["two_rows"] = false,
+            },
+        },
+        ["quotes"] = {
+            ["automatic_font_size"] = true,
+            ["font_size"] = 12,
+            ["max_font_size"] = 14,
+            ["rotation"] = "daily",
+            ["show_author"] = true,
+            ["show_title"] = true,
+            ["sources"] = {
+                ["default"] = true,
+            },
+        },
+        ["rows"] = {
+            ["capacity_units"] = 10,
+            ["enabled"] = {
+                ["datetime"] = false,
+                ["featured"] = true,
+                ["quotes"] = true,
+                ["reading_goals"] = false,
+                ["stats_triplet"] = true,
+                ["strip"] = true,
+            },
+            ["layout_schema_version"] = 2,
+            ["order"] = {
+                [1] = "datetime",
+                [2] = "featured",
+                [3] = "stats_triplet",
+                [4] = "reading_goals",
+                [5] = "strip",
+                [6] = "quotes",
+            },
+        },
+        ["show_status_bar"] = false,
+        ["strip_memory"] = {
+            ["active_id"] = "recent",
+            ["source"] = {
+                ["kind"] = "recent",
+            },
+        },
+        ["title"] = "Zen Default",
+    },
+    ["version"] = 1,
+}

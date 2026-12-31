@@ -46,7 +46,7 @@ userpatch in this repo does.
 
    | Priority | File | Targets | Summary |
    | --- | --- | --- | --- |
-   | 2 | [`2-pt-footer-history-recent.lua`](../docs/patches/2-pt-footer-history-recent.md) | coverbrowser (PT) | ... |
+   | 2 | [`2-coverimage-lighten.lua`](../docs/patches/2-coverimage-lighten.md) | coverimage | ... |
    | ... | ... | ... | ... |
 
    ## Disabled

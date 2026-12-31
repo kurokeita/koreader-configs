@@ -7,15 +7,11 @@
   ],
   "workspace.library": [
     "_ref/koreader/frontend",
-    "_ref/koreader/plugins/coverbrowser.koplugin",
-    "_ref/ProjectTitle",
-    "_ref/bookends.koplugin"
+    "_ref/koreader/plugins/coverbrowser.koplugin"
   ],
   "workspace.ignoreDir": [
     ".git",
     "_ref",
-    "_ref/bookends.koplugin/tests",
-    "icons",
     "node_modules"
   ],
   "workspace.checkThirdParty": false,

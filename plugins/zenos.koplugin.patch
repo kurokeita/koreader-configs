@@ -1,0 +1,64 @@
+--- a/modules/filebrowser/patches/cover_preload.lua
++++ b/modules/filebrowser/patches/cover_preload.lua
+@@ -59,6 +59,21 @@
+         end
+     end
+ 
++    -- Local fix for zen-os#1043: KOReader #16635 only launches extraction while the
++    -- menu still holds CoverMenu's own update action, which accelerate_cover_poll swaps out.
++    local function run_extraction_launch(menu, fn, args)
++        local stock = get_upvalue(fn, "update_action")
++        local poll = menu.items_update_action
++        local swapped = stock ~= nil and poll ~= stock
++            and poll == menu._zen_cover_poll_action
++            and menu._zen_cover_poll_original == stock
++        if swapped then menu.items_update_action = stock end
++        fn(unpack(args))
++        if swapped and menu.items_update_action == stock then
++            menu.items_update_action = poll
++        end
++    end
++
+     -- Keep page-build and tile-paint timing separate: page updates include the
+     -- former, while e-ink refresh traces make the latter visible to the user.
+     local function install_tile_measurements()
+@@ -508,7 +523,7 @@
+                     logger.measure("Cover extraction launched", 0,
+                         "page=", menu.page,
+                         "debounce_ms=", math.floor((now() - queued_at) * 1000 + 0.5))
+-                    fn(unpack(args))
++                    run_extraction_launch(menu, fn, args)
+                 end
+                 menu._zen_cover_extract_delay_fn = delayed
+                 UIManager:scheduleIn(EXTRACTION_DEBOUNCE_S, delayed)
+@@ -566,7 +581,7 @@
+                 "resumed=", true,
+                 "suspended_ms=", launch.suspended_at
+                     and math.floor((now() - launch.suspended_at) * 1000 + 0.5) or 0)
+-            launch.fn(unpack(launch.args))
++            run_extraction_launch(menu, launch.fn, launch.args)
+         end
+         launch.resume_fn = resume
+         next_hydration_tick(resume)
+--- a/common/reader_status_bar.lua
++++ b/common/reader_status_bar.lua
+@@ -30,7 +30,7 @@
+     if has_pin then
+         height = math.max(height, require("device").screen:scaleBySize((type(cfg) == "table" and cfg.font_size or 14) + 2))
+     end
+-    height = height + Size.padding.small
++    height = height + Size.padding.large
+     if type(cfg) == "table" and cfg.show_bottom_border == true then height = height + Size.line.medium end
+     return height
+ end
+--- a/modules/reader/patches/reader_top_status_bar.lua
++++ b/modules/reader/patches/reader_top_status_bar.lua
+@@ -706,7 +706,7 @@
+         header_bold = type(cfg) == "table" and cfg.bold == true
+         local fgcolor = header_text_color()
+ 
+-        local top_pad = Size.padding.small
++        local top_pad = Size.padding.large
+         local h_pad   = Size.span.horizontal_default
+         local align_margins = ReaderStatusBar.isMarginAlignmentEnabled(zen_plugin)
+         local document = doc_ctx and doc_ctx.ui and doc_ctx.ui.document

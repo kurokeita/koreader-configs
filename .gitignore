@@ -3,5 +3,4 @@ node_modules/
 .luarc.json
 _ref/
 .remember/
-docs/superpowers/
 dist/

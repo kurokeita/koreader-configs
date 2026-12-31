@@ -14,7 +14,7 @@ require_var RELEASE_TAG
 require_var REPO_ROOT
 require_var OUT_DIR
 
-for cmd in gh jq unzip zip sha256sum; do
+for cmd in gh jq unzip patch zip sha256sum; do
   if ! command -v "$cmd" >/dev/null 2>&1; then
     echo "error: required tool not installed: $cmd" >&2
     exit 1
@@ -45,7 +45,6 @@ BUNDLE_NAME="koreader-configs-${RELEASE_TAG}-koreader${KO_VER}-${CODENAME// /.}"
 STAGING="$OUT_DIR/staging/$BUNDLE_NAME"
 
 mkdir -p "$STAGING/plugins"
-cp -R "$REPO_ROOT/icons" "$STAGING/icons"
 cp -R "$REPO_ROOT/patches" "$STAGING/patches"
 cp -R "$REPO_ROOT/settings" "$STAGING/settings"
 
@@ -88,8 +87,19 @@ while [ "$i" -lt "$PLUGIN_COUNT" ]; do
     src="$extract/$install_dir"
   fi
 
+  local_patch="$REPO_ROOT/plugins/$install_dir.patch"
+  patched=""
+  if [ -f "$local_patch" ]; then
+    # No fuzz: a patch that no longer fits the pinned tag must stop the build.
+    if ! patch -p1 -F0 -d "$src" < "$local_patch" >&2; then
+      echo "error: plugins/$install_dir.patch does not apply to $repo@$tag" >&2
+      exit 1
+    fi
+    patched=" + plugins/$install_dir.patch"
+  fi
+
   mv "$src" "$STAGING/plugins/$install_dir"
-  echo "${repo}@${tag}" >> "$STAGING/VERSIONS.txt"
+  echo "${repo}@${tag}${patched}" >> "$STAGING/VERSIONS.txt"
 
   i=$((i + 1))
 done
